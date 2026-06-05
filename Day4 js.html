@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        background: #f4f6f9;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px;
+    }
+    form {
+        background: white;
+        padding: 25px;
+        width: 400px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+    }
+    label {
+        display: block;
+        margin-top: 12px;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #444;
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+    #result {
+        margin-top: 20px;
+        width: 400px;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        line-height: 1.8;
+        color: #333;
+    }
+</style>
+</style>
+<body>
+    <form>
+        <h1>Student Marks Calculator</h1>
+        <label>NAME:</label>
+        <input type="text" id="name">
+        <label>Sub1 Marks</label>
+        <input type="number" id="sub1">
+        <label>Sub2 Marks</label>
+        <input type="number" id="sub2">
+    </form>
+    <button onclick="calculate()">Calculate</button>
+    <p id="result"></p>
+    <script>
+        function calculate() {
+            let name = document.getElementById("name").value;
+            let sub1 = Number(document.getElementById("sub1").value);
+            let sub2 = Number(document.getElementById("sub2").value);
+            let total = sub1 + sub2;
+            let average = total / 2;
+            let bonus = total;
+            bonus += 5;
+            let marks = sub1 > sub2;
+            let mark = sub1 == sub2;
+            let and = (sub1 > 35) && (sub2 > 35);
+            let or = (sub1 > 90) || (sub2 > 90);
+            let originalSub1 = sub1;
+            let originalSub2 = sub2;
+            sub1++;
+            sub2--;
+            let result = (average >= 35) ? "Pass" : "Fail";
+            let grade = (average >= 90) ? "A-Grade" : (average >= 75) ? "B-Grade" : (average >= 60) ? "C-Grade" :
+                (average >= 35) ? "D-Grade" : "FAIL";
+            document.getElementById("result").innerHTML = "The name of  the student :" + name + "<br>"
+                + "Sub1:" + sub1 + "<br>" + "Sub1:" + sub2 + "<br>" + "total Marks:" + total + "<br>" +
+                "Average : " + average + "<br>" + "The sub1 marks are greater than sub2 :" + marks
+                + "<br>" + "The sub1 marks are equal to sub2 : " + mark + "<br>"
+                + "Does both subjects have marks greater than 35 :" + and + "<br>" +
+                " Does at least one subject has marks greater than 90 : "
+                + or + "<br>" + "originalSub1 :" + originalSub1 + "<br>" + "After increment :" + sub1
+                + "<br>" + "originalSub2 :" + originalSub2 + "<br>" + "After decrement :" + sub2
+                + "<br>" + "result : " + result + "<br>" + "Grade : " + grade;
+        }
+    </script>
+</body>
+</html>
